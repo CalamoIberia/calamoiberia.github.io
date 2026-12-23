@@ -1,0 +1,264 @@
+/* Los mismos azules que la app (src/constants/theme.ts). */
+:root {
+  --fondo: #3884c2;
+  --franja: #2a6ca6;
+  --tarjeta: rgba(255, 255, 255, 0.1);
+  --borde: rgba(255, 255, 255, 0.18);
+  --texto: #ffffff;
+  --texto-suave: rgba(255, 255, 255, 0.82);
+  --texto-tenue: rgba(255, 255, 255, 0.66);
+  --ancho: 960px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--texto);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.contenedor {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Cabecera */
+.cabecera {
+  background: var(--franja);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 60px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.marca img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 15px;
+}
+
+.menu a {
+  white-space: nowrap;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--texto);
+  text-decoration: underline;
+}
+
+/* Portada */
+.portada {
+  padding: 64px 16px 56px;
+  text-align: center;
+}
+
+.portada .icono {
+  width: 128px;
+  height: 128px;
+  border-radius: 30px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.portada h1 {
+  margin: 24px 0 8px;
+  font-size: clamp(40px, 9vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lema {
+  margin: 0 auto;
+  max-width: 34em;
+  font-size: clamp(18px, 3.6vw, 22px);
+  color: var(--texto-suave);
+}
+
+.estado {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 8px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--tarjeta);
+  font-size: 15px;
+}
+
+/* Secciones */
+section {
+  padding: 48px 0;
+}
+
+section + section {
+  border-top: 1px solid var(--borde);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 5vw, 32px);
+  line-height: 1.2;
+}
+
+.entradilla {
+  margin: 0 0 28px;
+  max-width: 40em;
+  color: var(--texto-suave);
+}
+
+.aviso {
+  margin: 0;
+  max-width: 48em;
+  color: #dde1e6;
+  font-size: 14px;
+}
+
+.entradilla.ultima {
+  margin-bottom: 0;
+}
+
+.lista {
+  margin: 0;
+  padding-left: 1.2em;
+  max-width: 44em;
+}
+
+.lista li + li {
+  margin-top: 10px;
+}
+
+.lista li {
+  color: var(--texto-suave);
+}
+
+.lista strong {
+  color: var(--texto);
+}
+
+/* Texto largo (privacidad) */
+.texto {
+  max-width: 44em;
+  padding: 48px 16px 24px;
+}
+
+.texto h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 7vw, 44px);
+  line-height: 1.15;
+}
+
+.texto h2 {
+  margin-top: 36px;
+  font-size: 23px;
+}
+
+.texto p,
+.texto li {
+  color: var(--texto-suave);
+}
+
+.fecha {
+  color: var(--texto-tenue);
+  font-size: 15px;
+}
+
+/* Pie */
+.pie {
+  padding: 32px 0 40px;
+  background: var(--franja);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-tenue);
+  font-size: 14px;
+}
+
+.pie p {
+  margin: 0 0 6px;
+}
+
+.pie h2 {
+  color: var(--texto);
+  font-size: 20px;
+}
+
+.pie p {
+  max-width: 48em;
+}
+
+.pie .proyecto {
+  margin-top: 18px;
+}
+
+.pie a {
+  color: var(--texto-suave);
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+
+  .menu {
+    gap: 4px 14px;
+    font-size: 14px;
+  }
+
+  .portada {
+    padding: 44px 16px 40px;
+  }
+
+  .portada .icono {
+    width: 104px;
+    height: 104px;
+    border-radius: 24px;
+  }
+
+  section {
+    padding: 36px 0;
+  }
+}
