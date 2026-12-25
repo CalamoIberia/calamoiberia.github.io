@@ -35,6 +35,19 @@
       <h1>Cálamo</h1>
       <p class="lema">¿Has encontrado una pluma? Hazle una foto y descubre de qué ave es.</p>
       <p class="estado">En desarrollo · pronto para Android</p>
+
+      <div class="galeria">
+        <ul class="capturas" id="capturas" tabindex="0" aria-label="Capturas de la app">
+          <li><img src="capturas/1-identificar.webp" alt="Haz una foto y descubre de qué ave es la pluma. Pantalla para hacer o elegir la foto." width="540" height="960"></li>
+          <li><img src="capturas/2-ficha.webp" alt="Conoce 124 especies de aves ibéricas. Ficha de la avoceta común." width="540" height="960"></li>
+          <li><img src="capturas/3-clave.webp" alt="Identifícala paso a paso con la clave. Pregunta por el tipo de pluma, con fotos de ejemplo." width="540" height="960"></li>
+          <li><img src="capturas/4-juego.webp" alt="Aprende a reconocer plumas jugando. Pregunta con la foto de una pluma y cuatro aves para elegir." width="540" height="960"></li>
+          <li><img src="capturas/5-plumas.webp" alt="Compara con fotos reales de sus plumas. Plumas de avoceta común." width="540" height="960" loading="lazy"></li>
+          <li><img src="capturas/6-ave.webp" alt="Descubre cómo es y cómo vive cada ave. Aspecto y comportamiento de la avoceta común." width="540" height="960" loading="lazy"></li>
+          <li><img src="capturas/7-niveles.webp" alt="Elige tu nivel y ponte a prueba. Niveles y número de preguntas del juego." width="540" height="960" loading="lazy"></li>
+        </ul>
+        <input class="barra" id="barra" type="range" min="0" max="1000" value="0" step="1" aria-label="Deslizar las capturas" hidden>
+      </div>
     </div>
 
     <section id="proyecto">
@@ -69,6 +82,13 @@
           <li><strong><a href="https://plumarium.es/">Plumarium</a></strong>: colección de plumas de aves ibéricas.</li>
           <li><strong><a href="https://github.com/feathers-dataset/feathersv1-dataset">FeathersV1</a></strong>: A. Belko, K. Dobratulin y A. Kuznetsov, «<a href="https://arxiv.org/abs/2004.08606">Feathers dataset for Fine-Grained Visual Categorization</a>», 2020.</li>
         </ul>
+        <p class="aviso fotos">
+          Fotos que aparecen en las capturas:
+          <a href="https://commons.wikimedia.org/wiki/File:Pied_Avocet_Recurvirostra_avosetta.jpg">avoceta</a> de Andreas Trepte (CC BY-SA 2.5);
+          <a href="https://www.inaturalist.org/observations/397452505">plumas</a> <a href="https://www.inaturalist.org/observations/397452745">de avoceta</a> de Panagiotis Tsipropoulos (CC BY-NC 4.0);
+          <a href="https://commons.wikimedia.org/wiki/File:Bubo_bubo_-_primary.jpg">pluma de búho real</a> de Soldier of Wasteland (CC BY-SA 3.0);
+          <a href="https://commons.wikimedia.org/wiki/File:Primaries_collection_1.jpg">rémiges primarias</a> y <a href="https://commons.wikimedia.org/wiki/File:Ardea_cinerea_secondary.jpg">secundaria de garza real</a> de S. Seyfert (CC BY 2.5).
+        </p>
       </div>
     </section>
 
@@ -94,5 +114,36 @@
       <p class="proyecto">Cálamo es un proyecto educativo, gratuito y sin ánimo de lucro.</p>
     </div>
   </footer>
+  <script>
+    // La barra mueve las capturas, y al arrastrar las capturas se mueve la barra.
+    (function () {
+      var tira = document.getElementById('capturas');
+      var barra = document.getElementById('barra');
+      var arrastrando = false;
+      function recorrido() {
+        return tira.scrollWidth - tira.clientWidth;
+      }
+      function ajustar() {
+        barra.hidden = recorrido() <= 1;
+        tira.classList.toggle('con-barra', !barra.hidden);
+        if (!arrastrando && !barra.hidden) barra.value = (tira.scrollLeft / recorrido()) * 1000;
+      }
+      function soltar() {
+        arrastrando = false;
+        tira.classList.remove('arrastrando');
+      }
+      barra.addEventListener('input', function () {
+        arrastrando = true;
+        tira.classList.add('arrastrando');
+        tira.scrollLeft = (barra.value / 1000) * recorrido();
+      });
+      barra.addEventListener('change', soltar);
+      barra.addEventListener('pointerup', soltar);
+      tira.addEventListener('scroll', ajustar, { passive: true });
+      window.addEventListener('resize', ajustar);
+      window.addEventListener('load', ajustar);
+      ajustar();
+    })();
+  </script>
 </body>
 </html>

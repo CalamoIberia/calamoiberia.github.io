@@ -131,6 +131,105 @@ a:focus-visible {
   font-size: 15px;
 }
 
+/* Capturas: una al lado de otra, con una barra para deslizarlas */
+.galeria {
+  margin-top: 44px;
+}
+
+.capturas {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 4px 0 20px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #ffffff var(--franja);
+}
+
+/* Con la barra propia visible, la del navegador sobra. Sin JavaScript se queda la del navegador. */
+.capturas.con-barra {
+  scrollbar-width: none;
+}
+
+.capturas.con-barra::-webkit-scrollbar {
+  display: none;
+}
+
+.capturas.arrastrando {
+  scroll-snap-type: none;
+}
+
+.capturas:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+.capturas li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.capturas img {
+  display: block;
+  width: 256px;
+  height: auto;
+  border-radius: 20px;
+}
+
+.barra {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: min(100%, 420px);
+  height: 32px;
+  margin: 0 auto;
+  background: transparent;
+  cursor: pointer;
+}
+
+.barra[hidden] {
+  display: none;
+}
+
+.barra::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--franja);
+}
+
+.barra::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--franja);
+}
+
+.barra::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 18px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.barra::-moz-range-thumb {
+  width: 96px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.barra:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
 /* Secciones */
 section {
   padding: 48px 0;
@@ -157,6 +256,14 @@ h2 {
   max-width: 48em;
   color: #dde1e6;
   font-size: 14px;
+}
+
+.aviso.fotos {
+  margin-top: 28px;
+}
+
+.aviso a {
+  color: inherit;
 }
 
 .entradilla.ultima {
@@ -250,6 +357,15 @@ h2 {
 
   .portada {
     padding: 44px 16px 40px;
+  }
+
+  .capturas {
+    gap: 14px;
+  }
+
+  .capturas img {
+    width: 220px;
+    border-radius: 18px;
   }
 
   .portada .icono {
